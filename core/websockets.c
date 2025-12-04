@@ -59,6 +59,10 @@ static int uwsgi_websockets_close(struct wsgi_request *wsgi_req) {
 }
 
 static int uwsgi_websockets_check_pingpong(struct wsgi_request *wsgi_req) {
+	// disable ping/pong if frequency is negative
+	if (uwsgi.websockets_ping_freq < 0) {
+		return 0;
+	}
 	time_t now = uwsgi_now();
 	// first round
 	if (wsgi_req->websocket_last_ping == 0) {
