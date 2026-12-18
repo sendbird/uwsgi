@@ -1,8 +1,0 @@
-clang
-%h -x c++-header
--Wall
--Wextra
-%cpp -std=c++11
-%c -std=c11
--I.
--I/opt/homebrew/opt/python@3.10/Frameworks/Python.framework/Versions/3.10/include/python3.10
